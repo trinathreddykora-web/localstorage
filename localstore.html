@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   
+</head>
+<body>
+    <input type="text" id="d1">
+    <Button onclick="add()">add to list</Button>
+    <button onclick="del()">delete todo</button>
+    <ul id="d2"></ul>
+    <script>
+    var list=[];
+    if(window.localStorage.getItem("list"))
+    {
+        list=JSON.parse(window.localStorage.getItem("list"))
+        UI()
+    }
+    function add()
+    {
+    var todo=document.getElementById("d1").value;
+    list.push(todo)
+    window.localStorage.getItem("list",JSON.stringify(list))
+    UI()
+    }
+    function del()
+    {
+        list.pop()
+        UI()
+    }
+    function UI(){
+    document.getElementById("d2").innerText=""
+    list.forEach(i=>{
+    var ele = document.createElement("li")
+    ele.innerText=i
+    window.localStorage.setItem("list",JSON.stringify(list))
+    document.getElementById('d2').appendChild(ele);
+    });}
+    UI()
+    </script>
+</body>
+</html>
