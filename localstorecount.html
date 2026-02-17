@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <h1>Count:<span id="d"></span>
+      </h1>
+      <Button id="d1"onclick="inc()">increment</Button>
+      <Button id="d2" onclick="dec()">decrement</Button>
+      <script>
+      var count=0;
+      document.getElementById("d").innerText=count
+      if(window.localStorage.getItem("count"))
+      {
+      count=parseInt(window.localStorage.getItem("count"))
+      document.getElementById("d").innerText=count
+      }
+      function inc()
+      {
+      count++
+      window.localStorage.setItem("count",count)
+      document.getElementById("d").innerText=count
+      }
+      function dec()
+     {
+     count--
+     window.localStorage.setItem("count",count)
+     document.getElementById("d").innerText=count
+     }
+            
+      </script>
+</body>
+</html>
